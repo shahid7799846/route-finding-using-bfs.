@@ -5,78 +5,90 @@ import matplotlib.pyplot as plt
 from collections import deque
 
 # ==========================================
-# 1. PAGE CONFIGURATION
+# PAGE CONFIGURATION
 # ==========================================
 
 st.set_page_config(
-    page_title="PathFinder | Route Finding Using BFS",
+    page_title="PathFinder - BFS Route Finder",
     page_icon="🧭",
     layout="wide"
 )
 
 # ==========================================
-# 2. PREMIUM THEME
+# COMPLETE LIGHT THEME CSS
 # ==========================================
 
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
-}
-
-.stApp {
-    background: #F7F8FC !important;
+/* GLOBAL TEXT */
+html, body, [class*="css"], .stApp {
+    font-family: 'Inter', sans-serif !important;
     color: #172033 !important;
 }
 
+.stApp {
+    background: #F5F7FC !important;
+}
+
+/* FORCE DARK TEXT EVERYWHERE */
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp li,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4,
+.stApp div,
+.stApp strong {
+    color: #172033;
+}
+
+/* MAIN CONTENT */
 .block-container {
     max-width: 1150px;
-    padding-top: 3.5rem;
+    padding-top: 3rem;
     padding-bottom: 3rem;
 }
 
-/* HEADER */
-
+/* HERO */
 .hero {
-    background: linear-gradient(120deg, #14213D, #303F83, #6554C0);
-    padding: 35px;
+    background: linear-gradient(120deg, #172554, #303F83, #6554C0);
+    padding: 36px;
     border-radius: 20px;
-    margin-top: 12px;
-    margin-bottom: 30px;
-    box-shadow: 0 10px 30px rgba(30, 40, 100, 0.13);
+    margin: 12px 0 30px 0;
+    box-shadow: 0 10px 30px rgba(30, 40, 100, 0.12);
 }
 
 .hero h1 {
     color: #FFFFFF !important;
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 800;
+    margin-bottom: 5px;
 }
 
 .hero p {
-    color: #E5E9FF !important;
+    color: #E8ECFF !important;
     font-size: 15px;
 }
 
-/* SECTION HEADINGS */
-
+/* SECTION TITLES */
 .section-title {
     font-size: 24px;
     font-weight: 800;
     color: #263777 !important;
-    margin-top: 18px;
-    margin-bottom: 10px;
+    margin: 20px 0 12px 0;
 }
 
 /* INFORMATION CARDS */
-
 .info-card {
     background: #FFFFFF;
-    border: 1px solid #E3E8F2;
+    border: 1px solid #DDE4F0;
     padding: 22px;
     border-radius: 15px;
-    min-height: 130px;
+    min-height: 135px;
     box-shadow: 0 5px 18px rgba(20, 30, 60, 0.04);
 }
 
@@ -86,129 +98,164 @@ html, body, [class*="css"] {
 }
 
 .info-card p {
-    color: #5B6475 !important;
+    color: #4B5568 !important;
     line-height: 1.7;
 }
 
-/* ==========================================
-   LOCATION BOXES - STRONG VISIBILITY
-========================================== */
-
-/* Main select box */
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-    background-color: #EAF0FA !important;
-    border: 2px solid #5263B8 !important;
-    border-radius: 10px !important;
-    min-height: 50px !important;
-    box-shadow: none !important;
+/* ALL STREAMLIT TEXT */
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3,
+.stCaption,
+.stText,
+[data-testid="stCaptionContainer"] {
+    color: #263247 !important;
 }
 
-/* All text inside selected location */
-div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] div {
+/* METRIC BOXES */
+div[data-testid="stMetric"] {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3F0 !important;
+    border-radius: 14px !important;
+    padding: 18px !important;
+}
+
+div[data-testid="stMetric"] label,
+div[data-testid="stMetric"] label *,
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] *,
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] *,
+div[data-testid="stMetricDelta"],
+div[data-testid="stMetricDelta"] * {
+    color: #172554 !important;
+    -webkit-text-fill-color: #172554 !important;
+}
+
+div[data-testid="stMetricValue"] {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+}
+
+/* SELECTBOX LABEL */
+div[data-testid="stSelectbox"] label,
+div[data-testid="stSelectbox"] label p,
+div[data-testid="stSelectbox"] label span {
     color: #172554 !important;
     -webkit-text-fill-color: #172554 !important;
     font-weight: 700 !important;
 }
 
-/* Dropdown arrow */
-div[data-testid="stSelectbox"] svg {
-    fill: #303F83 !important;
-    color: #303F83 !important;
+/* SELECTED LOCATION BOX */
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background: #EAF0FA !important;
+    border: 2px solid #5263B8 !important;
+    border-radius: 10px !important;
+    min-height: 50px !important;
 }
 
-/* Dropdown popup */
-div[data-baseweb="popover"] {
-    background-color: #FFFFFF !important;
-}
-
-div[data-baseweb="menu"] {
-    background-color: #FFFFFF !important;
-}
-
-/* Dropdown options */
-div[role="option"] {
-    background-color: #FFFFFF !important;
+/* SELECTED LOCATION TEXT */
+div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input {
     color: #172554 !important;
-    font-weight: 600 !important;
+    -webkit-text-fill-color: #172554 !important;
+    font-weight: 700 !important;
 }
 
-/* Option text */
-div[role="option"] * {
+/* DROPDOWN ARROW */
+div[data-testid="stSelectbox"] svg {
+    color: #303F83 !important;
+    fill: #303F83 !important;
+}
+
+/* DROPDOWN MENU */
+div[data-baseweb="popover"],
+div[data-baseweb="menu"] {
+    background: #FFFFFF !important;
+}
+
+div[role="option"] {
+    background: #FFFFFF !important;
+    color: #172554 !important;
+}
+
+div[role="option"] *,
+div[role="option"] span {
     color: #172554 !important;
     -webkit-text-fill-color: #172554 !important;
 }
 
-/* Hover effect */
-div[role="option"]:hover {
-    background-color: #DCE6FA !important;
-}
-
-/* Selected option */
+div[role="option"]:hover,
 div[aria-selected="true"] {
-    background-color: #DCE6FA !important;
-    color: #172554 !important;
+    background: #DCE6FA !important;
 }
 
-/* FIND ROUTE BUTTON */
-
+/* BUTTON */
 .stButton > button {
-    background: linear-gradient(110deg, #303F83, #6554C0);
+    background: linear-gradient(110deg, #303F83, #6554C0) !important;
     color: #FFFFFF !important;
-    border: none;
-    border-radius: 10px;
-    min-height: 48px;
-    font-weight: 700;
+    border: none !important;
+    border-radius: 10px !important;
+    min-height: 48px !important;
+    font-weight: 700 !important;
 }
 
-.stButton > button:hover {
-    background: #172554;
+.stButton > button p,
+.stButton > button span {
     color: #FFFFFF !important;
-    border: none;
 }
 
-/* METRIC CARDS */
-
-div[data-testid="stMetric"] {
-    background: #FFFFFF;
-    border: 1px solid #E0E5F0;
-    border-radius: 13px;
-    padding: 15px;
-}
-
-/* ROUTE RESULT */
-
+/* RESULT BOX */
 .result-card {
-    background: linear-gradient(120deg, #E9F7F0, #F0F8FF);
-    border: 1px solid #C9E9D7;
+    background: #E9F7F0 !important;
+    border: 1px solid #B9E4CC;
     padding: 22px;
     border-radius: 15px;
     margin-top: 12px;
 }
 
 .result-route {
+    color: #176B48 !important;
     font-size: 20px;
     font-weight: 800;
-    color: #176B48 !important;
     text-align: center;
     line-height: 1.9;
 }
 
-/* FOOTER */
+/* ALERTS */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span {
+    color: #172033 !important;
+}
 
+/* EXPANDER */
+div[data-testid="stExpander"] {
+    background: #FFFFFF !important;
+    border: 1px solid #DDE4F0 !important;
+    border-radius: 12px !important;
+}
+
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary span,
+div[data-testid="stExpander"] summary p {
+    color: #172554 !important;
+}
+
+/* FOOTER */
 .footer {
     text-align: center;
-    color: #7B8495;
+    color: #68748A !important;
     font-size: 12px;
-    padding: 20px;
+    padding: 22px;
 }
 </style>
 """, unsafe_allow_html=True)
 
 
 # ==========================================
-# 3. MAIN HEADER
+# HEADER
 # ==========================================
 
 st.markdown("""
@@ -221,7 +268,7 @@ st.markdown("""
 
 
 # ==========================================
-# 4. BFS THEORY
+# BFS THEORY
 # ==========================================
 
 st.markdown(
@@ -234,20 +281,19 @@ st.markdown("""
     <h3>What is BFS?</h3>
     <p>
     Breadth First Search (BFS) is a graph traversal algorithm
-    that explores locations level by level. It first visits
-    the starting location and then checks all its neighbouring
+    that explores locations level by level. It visits the
+    starting location and then checks its neighbouring
     locations before moving to the next level.
     </p>
     <p>
-    BFS uses a Queue (FIFO) to manage locations and a Visited
-    Set to avoid visiting the same location repeatedly.
-    In an unweighted graph, BFS finds a path with the minimum
-    number of connections.
+    BFS uses a Queue (FIFO) and a Visited Set to avoid
+    visiting locations repeatedly. In an unweighted graph,
+    BFS finds a path with the minimum number of connections.
     </p>
 </div>
 """, unsafe_allow_html=True)
 
-st.markdown("<br>", unsafe_allow_html=True)
+st.write("")
 
 c1, c2, c3 = st.columns(3)
 
@@ -255,8 +301,7 @@ with c1:
     st.markdown("""
     <div class="info-card">
         <h3>📌 Graph</h3>
-        <p>Locations are represented as nodes
-        and connections as edges.</p>
+        <p>Locations are nodes and connections are edges.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -264,8 +309,7 @@ with c2:
     st.markdown("""
     <div class="info-card">
         <h3>📥 Queue</h3>
-        <p>BFS uses First In, First Out order
-        to explore neighbouring locations.</p>
+        <p>First In, First Out order is used to explore locations.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -273,14 +317,13 @@ with c3:
     st.markdown("""
     <div class="info-card">
         <h3>✓ Shortest Path</h3>
-        <p>Finds the minimum number of connections
-        in an unweighted graph.</p>
+        <p>Finds the minimum number of connections.</p>
     </div>
     """, unsafe_allow_html=True)
 
 
 # ==========================================
-# 5. TEN LOCATION GRAPH
+# LOCATION GRAPH
 # ==========================================
 
 graph = {
@@ -303,17 +346,15 @@ locations = list(graph.keys())
 
 
 # ==========================================
-# 6. BFS ALGORITHM
+# BFS ALGORITHM
 # ==========================================
 
 def bfs_shortest_path(graph, start, destination):
-
     queue = deque([[start]])
     visited = {start}
     traversal = []
 
     while queue:
-
         path = queue.popleft()
         current = path[-1]
         traversal.append(current)
@@ -322,7 +363,6 @@ def bfs_shortest_path(graph, start, destination):
             return path, traversal
 
         for neighbour in graph[current]:
-
             if neighbour not in visited:
                 visited.add(neighbour)
                 queue.append(path + [neighbour])
@@ -331,7 +371,7 @@ def bfs_shortest_path(graph, start, destination):
 
 
 # ==========================================
-# 7. ROUTE STRUCTURE DIAGRAM
+# TOTAL LOCATIONS
 # ==========================================
 
 st.markdown("---")
@@ -341,10 +381,17 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.write(
-    "The diagram below displays all 10 locations "
-    "and their connections."
+st.write("Explore the network of all 10 connected locations.")
+
+st.metric(
+    label="TOTAL LOCATIONS",
+    value="10"
 )
+
+
+# ==========================================
+# NETWORK DIAGRAM
+# ==========================================
 
 G = nx.Graph()
 
@@ -367,18 +414,19 @@ positions = {
 
 fig, ax = plt.subplots(figsize=(10, 3.7))
 
-fig.patch.set_facecolor("#F7F8FC")
-ax.set_facecolor("#F7F8FC")
+fig.patch.set_facecolor("#F5F7FC")
+ax.set_facecolor("#F5F7FC")
 
 nx.draw_networkx_edges(
-    G, positions, ax=ax,
+    G, positions,
+    ax=ax,
     edge_color="#A7B2C8",
-    width=1.8,
-    alpha=0.9
+    width=1.8
 )
 
 nx.draw_networkx_nodes(
-    G, positions, ax=ax,
+    G, positions,
+    ax=ax,
     node_color="#E6EAFE",
     edgecolors="#5263B8",
     linewidths=1.8,
@@ -386,7 +434,8 @@ nx.draw_networkx_nodes(
 )
 
 nx.draw_networkx_labels(
-    G, positions, ax=ax,
+    G, positions,
+    ax=ax,
     font_size=8,
     font_weight="bold",
     font_color="#26345B"
@@ -398,13 +447,9 @@ plt.tight_layout()
 st.pyplot(fig, use_container_width=True)
 plt.close(fig)
 
-st.caption("Complete route network containing 10 locations.")
-
-st.metric("Total Locations", len(locations))
-
 
 # ==========================================
-# 8. FIND BEST ROUTE
+# FIND BEST ROUTE
 # ==========================================
 
 st.markdown("---")
@@ -414,16 +459,13 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.write(
-    "Select your starting location and destination "
-    "to discover the shortest route."
-)
+st.write("Choose your starting location and destination.")
 
 left, right = st.columns(2)
 
 with left:
     start = st.selectbox(
-        "📍 Starting Location",
+        "STARTING LOCATION",
         locations,
         index=locations.index("College"),
         key="start_location"
@@ -431,7 +473,7 @@ with left:
 
 with right:
     destination = st.selectbox(
-        "🏁 Destination",
+        "DESTINATION",
         locations,
         index=locations.index("Airport"),
         key="destination_location"
@@ -444,7 +486,7 @@ find_button = st.button(
 
 
 # ==========================================
-# 9. ROUTE RESULTS
+# ROUTE RESULT
 # ==========================================
 
 if find_button:
@@ -478,32 +520,24 @@ if find_button:
         m1, m2, m3 = st.columns(3)
 
         with m1:
-            st.metric("Total Locations", len(path))
+            st.metric("TOTAL LOCATIONS", len(path))
 
         with m2:
-            st.metric("Total Connections", len(path) - 1)
+            st.metric("TOTAL CONNECTIONS", len(path) - 1)
 
         with m3:
-            st.metric("Algorithm", "BFS")
+            st.metric("ALGORITHM", "BFS")
 
         st.markdown("### Selected Route Diagram")
 
-        if len(path) == 1:
-
-            st.info(
-                "Starting location and destination are the same."
-            )
-
-        else:
+        if len(path) > 1:
 
             route_graph = nx.Graph()
 
-            route_graph.add_edges_from(
-                [
-                    (path[i], path[i + 1])
-                    for i in range(len(path) - 1)
-                ]
-            )
+            route_graph.add_edges_from([
+                (path[i], path[i + 1])
+                for i in range(len(path) - 1)
+            ])
 
             route_positions = {
                 node: (i * 2, 0)
@@ -514,8 +548,8 @@ if find_button:
                 figsize=(min(11, max(4, len(path) * 1.5)), 2.3)
             )
 
-            fig2.patch.set_facecolor("#F7F8FC")
-            ax2.set_facecolor("#F7F8FC")
+            fig2.patch.set_facecolor("#F5F7FC")
+            ax2.set_facecolor("#F5F7FC")
 
             nx.draw_networkx(
                 route_graph,
@@ -539,23 +573,19 @@ if find_button:
             st.pyplot(fig2, use_container_width=True)
             plt.close(fig2)
 
-        with st.expander("View BFS Search Process"):
+        else:
+            st.info("You are already at your destination.")
 
+        with st.expander("VIEW BFS SEARCH PROCESS"):
             st.write("Locations explored by BFS:")
             st.write(" → ".join(traversal))
 
-            st.write("""
-            BFS explores neighbouring locations level by level
-            using a queue until it reaches the destination.
-            """)
-
     else:
-
-        st.error("No route found between the selected locations.")
+        st.error("No route found.")
 
 
 # ==========================================
-# 10. WORKING PROCESS
+# WORKING PROCESS
 # ==========================================
 
 st.markdown("---")
@@ -565,25 +595,30 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.write("""
-1. Select the starting location.
-2. Select the destination.
-3. The system places the starting location in a queue.
-4. BFS visits neighbouring locations level by level.
-5. Already visited locations are skipped.
-6. The search stops when the destination is found.
-7. The shortest route is displayed on the screen.
-""")
+st.markdown("""
+<div class="info-card">
+    <p><b>Step 1:</b> Select the starting location.</p>
+    <p><b>Step 2:</b> Select the destination.</p>
+    <p><b>Step 3:</b> The starting location is added to the queue.</p>
+    <p><b>Step 4:</b> BFS explores neighbouring locations level by level.</p>
+    <p><b>Step 5:</b> Already visited locations are skipped.</p>
+    <p><b>Step 6:</b> The search stops when the destination is found.</p>
+    <p><b>Step 7:</b> The shortest route is displayed.</p>
+</div>
+""", unsafe_allow_html=True)
 
-st.info(
-    "Time Complexity: O(V + E) | "
-    "Space Complexity: O(V), where V is the number "
-    "of vertices and E is the number of edges."
-)
+st.markdown("""
+<div class="info-card">
+    <h3>Algorithm Complexity</h3>
+    <p><b>Time Complexity:</b> O(V + E)</p>
+    <p><b>Space Complexity:</b> O(V)</p>
+    <p>V represents vertices (locations) and E represents edges (connections).</p>
+</div>
+""", unsafe_allow_html=True)
 
 
 # ==========================================
-# 11. CONCLUSION
+# CONCLUSION
 # ==========================================
 
 st.markdown("---")
@@ -593,12 +628,21 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.write("""
-PathFinder demonstrates the working of the Breadth First
-Search algorithm through an interactive route network.
-It helps users understand graph representation, queue-based
-traversal and shortest-path finding in an unweighted graph.
-""")
+st.markdown("""
+<div class="info-card">
+    <p>
+    PathFinder demonstrates the Breadth First Search algorithm
+    through an interactive route network. It helps users
+    understand graph representation, queue-based traversal
+    and shortest-path finding in an unweighted graph.
+    </p>
+</div>
+""", unsafe_allow_html=True)
+
+
+# ==========================================
+# FOOTER
+# ==========================================
 
 st.markdown("""
 <div class="footer">

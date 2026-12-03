@@ -15,7 +15,7 @@ st.set_page_config(
 )
 
 # ==========================================
-# 2. PREMIUM WHITE THEME
+# 2. PREMIUM THEME
 # ==========================================
 
 st.markdown("""
@@ -27,8 +27,8 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background-color: #F7F8FC;
-    color: #172033;
+    background: #F7F8FC !important;
+    color: #172033 !important;
 }
 
 .block-container {
@@ -37,7 +37,8 @@ html, body, [class*="css"] {
     padding-bottom: 3rem;
 }
 
-/* Main title box */
+/* HEADER */
+
 .hero {
     background: linear-gradient(120deg, #14213D, #303F83, #6554C0);
     padding: 35px;
@@ -48,10 +49,9 @@ html, body, [class*="css"] {
 }
 
 .hero h1 {
-    color: white !important;
+    color: #FFFFFF !important;
     font-size: 36px;
     font-weight: 800;
-    margin-bottom: 8px;
 }
 
 .hero p {
@@ -59,16 +59,18 @@ html, body, [class*="css"] {
     font-size: 15px;
 }
 
-/* Section titles */
+/* SECTION HEADINGS */
+
 .section-title {
     font-size: 24px;
     font-weight: 800;
-    color: #263777;
+    color: #263777 !important;
     margin-top: 18px;
     margin-bottom: 10px;
 }
 
-/* Theory and information card */
+/* INFORMATION CARDS */
+
 .info-card {
     background: #FFFFFF;
     border: 1px solid #E3E8F2;
@@ -88,28 +90,35 @@ html, body, [class*="css"] {
     line-height: 1.7;
 }
 
-/* Location dropdown */
-div[data-baseweb="select"] > div {
-    background-color: #FFFFFF !important;
-    border: 1.5px solid #5263B8 !important;
+/* ==========================================
+   LOCATION BOXES - STRONG VISIBILITY
+========================================== */
+
+/* Main select box */
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background-color: #EAF0FA !important;
+    border: 2px solid #5263B8 !important;
     border-radius: 10px !important;
-    min-height: 48px !important;
+    min-height: 50px !important;
+    box-shadow: none !important;
 }
 
-div[data-baseweb="select"] input {
-    color: #172033 !important;
+/* All text inside selected location */
+div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] div {
+    color: #172554 !important;
+    -webkit-text-fill-color: #172554 !important;
+    font-weight: 700 !important;
 }
 
-div[data-baseweb="select"] span {
-    color: #172033 !important;
-    font-weight: 600 !important;
-}
-
-div[data-baseweb="select"] svg {
+/* Dropdown arrow */
+div[data-testid="stSelectbox"] svg {
     fill: #303F83 !important;
+    color: #303F83 !important;
 }
 
-/* Dropdown menu */
+/* Dropdown popup */
 div[data-baseweb="popover"] {
     background-color: #FFFFFF !important;
 }
@@ -118,17 +127,32 @@ div[data-baseweb="menu"] {
     background-color: #FFFFFF !important;
 }
 
-li[role="option"] {
+/* Dropdown options */
+div[role="option"] {
     background-color: #FFFFFF !important;
-    color: #172033 !important;
+    color: #172554 !important;
+    font-weight: 600 !important;
 }
 
-li[role="option"]:hover {
-    background-color: #E6EAFE !important;
+/* Option text */
+div[role="option"] * {
+    color: #172554 !important;
+    -webkit-text-fill-color: #172554 !important;
+}
+
+/* Hover effect */
+div[role="option"]:hover {
+    background-color: #DCE6FA !important;
+}
+
+/* Selected option */
+div[aria-selected="true"] {
+    background-color: #DCE6FA !important;
     color: #172554 !important;
 }
 
-/* Find route button */
+/* FIND ROUTE BUTTON */
+
 .stButton > button {
     background: linear-gradient(110deg, #303F83, #6554C0);
     color: #FFFFFF !important;
@@ -144,7 +168,8 @@ li[role="option"]:hover {
     border: none;
 }
 
-/* Metric cards */
+/* METRIC CARDS */
+
 div[data-testid="stMetric"] {
     background: #FFFFFF;
     border: 1px solid #E0E5F0;
@@ -152,7 +177,8 @@ div[data-testid="stMetric"] {
     padding: 15px;
 }
 
-/* Route result */
+/* ROUTE RESULT */
+
 .result-card {
     background: linear-gradient(120deg, #E9F7F0, #F0F8FF);
     border: 1px solid #C9E9D7;
@@ -164,10 +190,12 @@ div[data-testid="stMetric"] {
 .result-route {
     font-size: 20px;
     font-weight: 800;
-    color: #176B48;
+    color: #176B48 !important;
     text-align: center;
     line-height: 1.9;
 }
+
+/* FOOTER */
 
 .footer {
     text-align: center;
@@ -182,10 +210,6 @@ div[data-testid="stMetric"] {
 # ==========================================
 # 3. MAIN HEADER
 # ==========================================
-
-# Extra spacing above the title box
-st.markdown("<div style='height:10px'></div>",
-            unsafe_allow_html=True)
 
 st.markdown("""
 <div class="hero">
@@ -231,8 +255,8 @@ with c1:
     st.markdown("""
     <div class="info-card">
         <h3>📌 Graph</h3>
-        <p>Locations are represented as nodes and
-        connections as edges.</p>
+        <p>Locations are represented as nodes
+        and connections as edges.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -307,7 +331,7 @@ def bfs_shortest_path(graph, start, destination):
 
 
 # ==========================================
-# 7. LOCATION NETWORK DIAGRAM
+# 7. ROUTE STRUCTURE DIAGRAM
 # ==========================================
 
 st.markdown("---")
@@ -347,18 +371,14 @@ fig.patch.set_facecolor("#F7F8FC")
 ax.set_facecolor("#F7F8FC")
 
 nx.draw_networkx_edges(
-    G,
-    positions,
-    ax=ax,
+    G, positions, ax=ax,
     edge_color="#A7B2C8",
     width=1.8,
     alpha=0.9
 )
 
 nx.draw_networkx_nodes(
-    G,
-    positions,
-    ax=ax,
+    G, positions, ax=ax,
     node_color="#E6EAFE",
     edgecolors="#5263B8",
     linewidths=1.8,
@@ -366,9 +386,7 @@ nx.draw_networkx_nodes(
 )
 
 nx.draw_networkx_labels(
-    G,
-    positions,
-    ax=ax,
+    G, positions, ax=ax,
     font_size=8,
     font_weight="bold",
     font_color="#26345B"
@@ -537,7 +555,7 @@ if find_button:
 
 
 # ==========================================
-# 10. HOW THE SYSTEM WORKS
+# 10. WORKING PROCESS
 # ==========================================
 
 st.markdown("---")

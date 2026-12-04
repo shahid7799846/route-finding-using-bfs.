@@ -34,7 +34,7 @@ html, body, [class*="css"], .stApp {
 
 .block-container {
     max-width: 1250px;
-    padding-top: 2.5rem;
+    padding-top: 3rem;
     padding-bottom: 3rem;
 }
 
@@ -42,14 +42,15 @@ html, body, [class*="css"], .stApp {
     background: linear-gradient(120deg, #172554, #303F83, #6554C0);
     padding: 36px;
     border-radius: 20px;
-    margin-bottom: 30px;
-    box-shadow: 0 10px 30px rgba(30,40,100,0.12);
+    margin: 12px 0 30px 0;
+    box-shadow: 0 10px 30px rgba(30, 40, 100, 0.12);
 }
 
 .hero h1 {
-    color: white !important;
-    font-size: 40px;
+    color: #FFFFFF !important;
+    font-size: 38px;
     font-weight: 800;
+    margin-bottom: 5px;
 }
 
 .hero p {
@@ -65,12 +66,12 @@ html, body, [class*="css"], .stApp {
 }
 
 .info-card {
-    background: white;
+    background: #FFFFFF;
     border: 1px solid #DDE4F0;
     padding: 22px;
     border-radius: 15px;
     min-height: 130px;
-    box-shadow: 0 5px 18px rgba(20,30,60,0.04);
+    box-shadow: 0 5px 18px rgba(20, 30, 60, 0.04);
 }
 
 .info-card h3 {
@@ -83,14 +84,16 @@ html, body, [class*="css"], .stApp {
     line-height: 1.7;
 }
 
-.stMarkdown p, .stMarkdown li,
-.stMarkdown h1, .stMarkdown h2,
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown h1,
+.stMarkdown h2,
 .stMarkdown h3 {
     color: #263247 !important;
 }
 
 div[data-testid="stMetric"] {
-    background: white !important;
+    background: #FFFFFF !important;
     border: 1px solid #DCE3F0 !important;
     border-radius: 14px !important;
     padding: 18px !important;
@@ -99,14 +102,23 @@ div[data-testid="stMetric"] {
 div[data-testid="stMetric"] label,
 div[data-testid="stMetric"] label *,
 div[data-testid="stMetricValue"],
-div[data-testid="stMetricValue"] * {
+div[data-testid="stMetricValue"] *,
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] * {
     color: #172554 !important;
     -webkit-text-fill-color: #172554 !important;
 }
 
+div[data-testid="stMetricValue"] {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+}
+
 div[data-testid="stSelectbox"] label,
-div[data-testid="stSelectbox"] label p {
+div[data-testid="stSelectbox"] label p,
+div[data-testid="stSelectbox"] label span {
     color: #172554 !important;
+    -webkit-text-fill-color: #172554 !important;
     font-weight: 700 !important;
 }
 
@@ -121,22 +133,33 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
 div[data-testid="stSelectbox"] div[data-baseweb="select"] input {
     color: #172554 !important;
     -webkit-text-fill-color: #172554 !important;
+    font-weight: 700 !important;
 }
 
 div[data-baseweb="popover"],
-div[data-baseweb="menu"],
+div[data-baseweb="menu"] {
+    background: #FFFFFF !important;
+}
+
 div[role="option"] {
-    background: white !important;
+    background: #FFFFFF !important;
     color: #172554 !important;
 }
 
-div[role="option"] * {
+div[role="option"] *,
+div[role="option"] span {
     color: #172554 !important;
+    -webkit-text-fill-color: #172554 !important;
+}
+
+div[role="option"]:hover,
+div[aria-selected="true"] {
+    background: #DCE6FA !important;
 }
 
 .stButton > button {
     background: linear-gradient(110deg, #303F83, #6554C0) !important;
-    color: white !important;
+    color: #FFFFFF !important;
     border: none !important;
     border-radius: 10px !important;
     min-height: 48px !important;
@@ -145,11 +168,11 @@ div[role="option"] * {
 
 .stButton > button p,
 .stButton > button span {
-    color: white !important;
+    color: #FFFFFF !important;
 }
 
 .result-card {
-    background: #E9F7F0;
+    background: #E9F7F0 !important;
     border: 1px solid #B9E4CC;
     padding: 22px;
     border-radius: 15px;
@@ -158,11 +181,28 @@ div[role="option"] * {
 
 .result-route {
     color: #176B48 !important;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 800;
     text-align: center;
     line-height: 1.9;
     word-wrap: break-word;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span {
+    color: #172033 !important;
+}
+
+div[data-testid="stExpander"] {
+    background: #FFFFFF !important;
+    border: 1px solid #DDE4F0 !important;
+    border-radius: 12px !important;
+}
+
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary span,
+div[data-testid="stExpander"] summary p {
+    color: #172554 !important;
 }
 
 .footer {
@@ -170,17 +210,6 @@ div[role="option"] * {
     color: #68748A !important;
     font-size: 12px;
     padding: 22px;
-}
-
-div[data-testid="stExpander"] {
-    background: white !important;
-    border: 1px solid #DDE4F0 !important;
-    border-radius: 12px !important;
-}
-
-div[data-testid="stExpander"] summary,
-div[data-testid="stExpander"] summary span {
-    color: #172554 !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -256,21 +285,28 @@ with c3:
 
 # ==========================================
 # LOCATION GRAPH
-# EXACT CONNECTIONS FROM YOUR DIAGRAM
+# EXACT CONNECTIONS FROM UPLOADED DIAGRAM
 # ==========================================
 
 edges = [
     ("College", "Bus Stand"),
     ("College", "Market"),
+
     ("Bus Stand", "Railway Station"),
     ("Bus Stand", "Hospital"),
-    ("Railway Station", "Airport"),
+
     ("Market", "Hospital"),
+
+    ("Railway Station", "Airport"),
+
     ("Hospital", "Airport"),
     ("Hospital", "City Center"),
     ("Hospital", "Police Station"),
+
     ("City Center", "Shopping Mall"),
+
     ("Airport", "Stadium"),
+
     ("Police Station", "Stadium")
 ]
 
@@ -290,12 +326,16 @@ locations = [
     "Stadium"
 ]
 
+# Neighbour order follows the connections above
 graph = {
     location: list(G.neighbors(location))
     for location in locations
 }
 
-# Original diagram positions
+
+# ==========================================
+# ORIGINAL DIAGRAM POSITIONS
+# ==========================================
 
 positions = {
     "College": (0, 2),
@@ -312,17 +352,21 @@ positions = {
 
 
 # ==========================================
-# GRAPH DRAWING FUNCTION
+# NETWORK DRAWING FUNCTION
 # ==========================================
 
 def draw_network(
-    visited=None,
+    explored=None,
+    discovered=None,
     current=None,
+    start=None,
+    destination=None,
     final_path=None,
     title="PATHFINDER NETWORK"
 ):
 
-    visited = visited or []
+    explored = set(explored or [])
+    discovered = set(discovered or [])
     final_path = final_path or []
 
     fig, ax = plt.subplots(figsize=(13, 4.8))
@@ -330,21 +374,20 @@ def draw_network(
     fig.patch.set_facecolor("#F5F7FC")
     ax.set_facecolor("#F5F7FC")
 
+    # Identify final path connections
+
     path_edges = {
         frozenset((final_path[i], final_path[i + 1]))
         for i in range(len(final_path) - 1)
     }
 
-    # Draw connections
+    # Draw network edges
 
     for u, v in G.edges():
 
-        edge_key = frozenset((u, v))
-
-        if edge_key in path_edges:
+        if frozenset((u, v)) in path_edges:
             color = "#15945B"
             width = 4.5
-
         else:
             color = "#A7B2C8"
             width = 2
@@ -358,25 +401,34 @@ def draw_network(
             width=width
         )
 
-    # Determine node colours
+    # Node colours
 
     node_colors = []
 
     for node in G.nodes():
 
-        if node in final_path:
-            node_colors.append("#B9F2D2")
+        if final_path and node in final_path:
+            color = "#B9F2D2"
 
         elif node == current:
-            node_colors.append("#FFD166")
+            color = "#FFD166"
 
-        elif node in visited:
-            node_colors.append("#C8D9FF")
+        elif node == destination:
+            color = "#FFB8B8"
+
+        elif node == start:
+            color = "#A7E8C5"
+
+        elif node in explored:
+            color = "#C8D9FF"
+
+        elif node in discovered:
+            color = "#DCE6FA"
 
         else:
-            node_colors.append("#E6EAFE")
+            color = "#E6EAFE"
 
-    # Draw nodes
+        node_colors.append(color)
 
     nx.draw_networkx_nodes(
         G,
@@ -388,7 +440,7 @@ def draw_network(
         node_size=1900
     )
 
-    # Draw labels
+    # Location labels
 
     nx.draw_networkx_labels(
         G,
@@ -436,62 +488,91 @@ st.metric(
 st.markdown("### Complete Location Network")
 
 st.markdown("""
-<small>
-🔵 Unvisited &nbsp;&nbsp;
-</small>
+<div class="info-card">
+    <p>🟣 All locations are connected according to the original network diagram.</p>
+    <p>Each circle represents a location and each line represents a connection.</p>
+</div>
 """, unsafe_allow_html=True)
 
 fig = draw_network()
-st.pyplot(fig, use_container_width=True)
+
+st.pyplot(
+    fig,
+    use_container_width=True
+)
+
 plt.close(fig)
 
 
 # ==========================================
-# BFS ALGORITHM WITH ANIMATION STEPS
+# BFS SHORTEST PATH ALGORITHM
 # ==========================================
 
 def bfs_shortest_path(graph, start, destination):
 
+    # Initialize queue with selected starting location
+
     queue = deque([start])
 
-    visited = {start}
+    discovered = {start}
+
+    explored = []
 
     parent = {start: None}
-
-    traversal = []
 
     animation_steps = []
 
     while queue:
 
+        # Remove first location from queue
+
         current = queue.popleft()
 
-        traversal.append(current)
+        # Mark current location as explored
 
-        animation_steps.append({
-            "current": current,
-            "visited": list(visited),
-            "queue": list(queue),
-            "traversal": list(traversal)
-        })
+        explored.append(current)
+
+        # If destination is reached, stop searching
 
         if current == destination:
+
+            animation_steps.append({
+                "current": current,
+                "explored": list(explored),
+                "discovered": set(discovered),
+                "queue": list(queue)
+            })
+
             break
+
+        # Explore only actual neighbouring locations
 
         for neighbour in graph[current]:
 
-            if neighbour not in visited:
+            if neighbour not in discovered:
 
-                visited.add(neighbour)
+                discovered.add(neighbour)
 
                 parent[neighbour] = current
 
                 queue.append(neighbour)
 
-    # Reconstruct shortest path
+        # Save animation state AFTER queue update
+
+        animation_steps.append({
+            "current": current,
+            "explored": list(explored),
+            "discovered": set(discovered),
+            "queue": list(queue)
+        })
+
+    # Check whether destination was reached
 
     if destination not in parent:
-        return None, traversal, animation_steps
+
+        return None, explored, animation_steps
+
+    # Reconstruct shortest path
 
     path = []
 
@@ -505,7 +586,7 @@ def bfs_shortest_path(graph, start, destination):
 
     path.reverse()
 
-    return path, traversal, animation_steps
+    return path, explored, animation_steps
 
 
 # ==========================================
@@ -546,8 +627,7 @@ speed = st.slider(
     min_value=0.1,
     max_value=1.5,
     value=0.6,
-    step=0.1,
-    help="Controls the delay between BFS animation steps."
+    step=0.1
 )
 
 find_button = st.button(
@@ -557,14 +637,30 @@ find_button = st.button(
 
 
 # ==========================================
-# ROUTE ANIMATION AND RESULTS
+# ROUTE ANIMATION AND RESULT
 # ==========================================
 
 if find_button:
 
     if start == destination:
 
-        st.info("You are already at your destination.")
+        st.success(
+            f"You are already at {destination}. "
+            "No connections are required."
+        )
+
+        same_fig = draw_network(
+            explored=[start],
+            discovered=[start],
+            current=start,
+            start=start,
+            destination=destination,
+            final_path=[start],
+            title="START AND DESTINATION ARE THE SAME"
+        )
+
+        st.pyplot(same_fig, use_container_width=True)
+        plt.close(same_fig)
 
     else:
 
@@ -584,26 +680,19 @@ if find_button:
             )
 
             st.write(
-                "Watch how BFS explores the connected locations "
-                "and discovers the shortest route."
+                f"Searching from **{start}** to **{destination}**."
             )
 
             # Animation legend
 
             st.markdown("""
             <div class="info-card">
-                <p>
-                🟡 <b>Yellow:</b> Current location being explored
-                </p>
-                <p>
-                🔵 <b>Blue:</b> Already visited locations
-                </p>
-                <p>
-                🟢 <b>Green:</b> Final shortest path
-                </p>
-                <p>
-                ⚪ <b>Light Purple:</b> Unvisited locations
-                </p>
+                <h3>Animation Colour Guide</h3>
+                <p>🟡 <b>Yellow:</b> Current location being explored.</p>
+                <p>🔵 <b>Blue:</b> Already explored locations.</p>
+                <p>🟢 <b>Green:</b> Selected start / final shortest path.</p>
+                <p>🔴 <b>Red:</b> Selected destination.</p>
+                <p>🟣 <b>Light Purple:</b> Unvisited locations.</p>
             </div>
             """, unsafe_allow_html=True)
 
@@ -612,25 +701,25 @@ if find_button:
             # Animation placeholders
 
             animation_area = st.empty()
-
-            progress_area = st.empty()
-
+            status_area = st.empty()
             queue_area = st.empty()
+            progress_area = st.empty()
 
             total_steps = len(animation_steps)
 
-            # Animate every BFS step
+            # Play BFS animation
 
             for index, step in enumerate(animation_steps):
 
                 current = step["current"]
 
-                visited_now = step["visited"]
-
                 fig = draw_network(
-                    visited=visited_now,
+                    explored=step["explored"],
+                    discovered=step["discovered"],
                     current=current,
-                    title=f"BFS SEARCH | STEP {index + 1}"
+                    start=start,
+                    destination=destination,
+                    title=f"BFS EXPLORATION | STEP {index + 1}"
                 )
 
                 with animation_area.container():
@@ -642,10 +731,23 @@ if find_button:
 
                 plt.close(fig)
 
-                progress_area.progress(
-                    (index + 1) / total_steps,
-                    text=f"Exploring: {current}"
+                # Display current search details
+
+                status_area.markdown(
+                    f"""
+                    <div class="info-card">
+                        <h3>Current BFS Exploration</h3>
+                        <p><b>Starting Location:</b> {start}</p>
+                        <p><b>Current Location:</b> {current}</p>
+                        <p><b>Destination:</b> {destination}</p>
+                        <p><b>Explored Locations:</b>
+                        {" → ".join(step["explored"])}</p>
+                    </div>
+                    """,
+                    unsafe_allow_html=True
                 )
+
+                # Display updated queue
 
                 queue_text = (
                     " → ".join(step["queue"])
@@ -656,31 +758,31 @@ if find_button:
                 queue_area.markdown(
                     f"""
                     <div class="info-card">
-                        <h3>Current BFS Process</h3>
-                        <p><b>Current Location:</b> {current}</p>
-                        <p><b>Visited Locations:</b>
-                        {" → ".join(step["traversal"])}</p>
-                        <p><b>Queue:</b> {queue_text}</p>
+                        <h3>Live Queue (FIFO)</h3>
+                        <p>{queue_text}</p>
+                        <p><b>Queue Size:</b> {len(step["queue"])}</p>
                     </div>
                     """,
                     unsafe_allow_html=True
                 )
 
+                progress_area.progress(
+                    (index + 1) / total_steps,
+                    text=f"Exploring {current}"
+                )
+
                 time.sleep(speed)
 
             # ==================================
-            # FINAL SHORTEST PATH
+            # FINAL SHORTEST ROUTE
             # ==================================
 
-            progress_area.progress(
-                1.0,
-                text="Destination found successfully!"
+            st.success(
+                f"Destination {destination} reached successfully!"
             )
 
-            st.success("Shortest Route Found Successfully!")
-
             st.markdown(
-                '<div class="section-title">04 | Your Shortest Route</div>',
+                '<div class="section-title">04 | Shortest Path Result</div>',
                 unsafe_allow_html=True
             )
 
@@ -702,31 +804,41 @@ if find_button:
             m1, m2, m3 = st.columns(3)
 
             with m1:
+
                 st.metric(
                     "TOTAL LOCATIONS",
                     len(path)
                 )
 
             with m2:
+
                 st.metric(
                     "TOTAL CONNECTIONS",
                     len(path) - 1
                 )
 
             with m3:
+
                 st.metric(
                     "ALGORITHM",
                     "BFS"
                 )
 
-            # Final original network with highlighted path
+            # ==================================
+            # FINAL ORIGINAL NETWORK DIAGRAM
+            # ==================================
 
-            st.markdown("### Final Route on Original Network")
+            st.markdown(
+                "### Final Shortest Path on Original Network"
+            )
 
             final_fig = draw_network(
-                visited=traversal,
+                explored=traversal,
+                discovered=traversal,
+                start=start,
+                destination=destination,
                 final_path=path,
-                title="SHORTEST PATH HIGHLIGHTED"
+                title="FINAL SHORTEST ROUTE"
             )
 
             st.pyplot(
@@ -754,14 +866,22 @@ if find_button:
                         f"{i + 1}. {location}"
                     )
 
-                st.markdown("### Visited Locations")
+                st.markdown("### Search Information")
 
                 st.write(
-                    f"Total explored: {len(traversal)}"
+                    f"Starting location: {start}"
                 )
 
                 st.write(
-                    " → ".join(traversal)
+                    f"Destination: {destination}"
+                )
+
+                st.write(
+                    f"Locations explored: {len(traversal)}"
+                )
+
+                st.write(
+                    f"Connections in shortest route: {len(path) - 1}"
                 )
 
         else:
@@ -786,9 +906,10 @@ st.markdown("""
     <p><b>Step 2:</b> Select the destination.</p>
     <p><b>Step 3:</b> The starting location is added to the queue.</p>
     <p><b>Step 4:</b> BFS explores neighbouring locations level by level.</p>
-    <p><b>Step 5:</b> Already visited locations are skipped.</p>
-    <p><b>Step 6:</b> The animation shows each explored location.</p>
-    <p><b>Step 7:</b> The shortest route is highlighted in green.</p>
+    <p><b>Step 5:</b> Already discovered locations are skipped.</p>
+    <p><b>Step 6:</b> The animation displays the exploration process.</p>
+    <p><b>Step 7:</b> The search stops when the destination is reached.</p>
+    <p><b>Step 8:</b> The shortest path is highlighted in green.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -799,7 +920,10 @@ st.markdown("""
     <h3>Algorithm Complexity</h3>
     <p><b>Time Complexity:</b> O(V + E)</p>
     <p><b>Space Complexity:</b> O(V)</p>
-    <p>V represents vertices (locations) and E represents edges (connections).</p>
+    <p>
+    V represents vertices (locations) and E represents
+    edges (connections).
+    </p>
 </div>
 """, unsafe_allow_html=True)
 
